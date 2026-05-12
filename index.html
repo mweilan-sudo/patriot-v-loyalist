@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patriot or Loyalist?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">SCORM History Simulation</p>
+          <h1>Patriot or Loyalist?</h1>
+          <p class="dek">
+            A role-playing Revolutionary War decision game for college prep
+            students. You are a working colonist in New York in 1775-1776,
+            deciding whether to back the rebellion or remain with Britain.
+          </p>
+        </div>
+        <div class="hero-note">
+          <p class="note-label">Historical note</p>
+          <p>
+            Many colonists in 1775 were cautious, divided, or neutral. This
+            activity reflects that uncertainty rather than assuming early,
+            universal support for independence.
+          </p>
+        </div>
+      </header>
+
+      <main class="layout" id="app" aria-live="polite">
+        <aside class="sidebar">
+          <section class="panel status-panel">
+            <h2>Journey Status</h2>
+            <div class="status-row">
+              <span>Current leaning</span>
+              <strong id="leaning-label">Undecided</strong>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="meter-fill" id="leaning-meter"></div>
+            </div>
+            <div class="status-grid">
+              <div>
+                <span class="mini-label">Progress</span>
+                <strong id="progress-label">0%</strong>
+              </div>
+              <div>
+                <span class="mini-label">Sources viewed</span>
+                <strong id="sources-label">0</strong>
+              </div>
+            </div>
+            <p class="small-copy">
+              Canvas grading is completion-based. Any completed ending reports
+              a score of 100 to the LMS.
+            </p>
+          </section>
+
+          <section class="panel journal-panel">
+            <h2>Choice Journal</h2>
+            <ol id="history-list" class="history-list"></ol>
+          </section>
+        </aside>
+
+        <section class="story-column">
+          <article class="panel story-panel">
+            <div class="scene-meta">
+              <span class="scene-date" id="scene-date"></span>
+              <span class="scene-location" id="scene-location"></span>
+            </div>
+            <h2 id="scene-title"></h2>
+            <p id="scene-text" class="scene-text"></p>
+            <div id="scene-resources" class="scene-resources"></div>
+            <p id="scene-prompt" class="scene-prompt"></p>
+            <div id="choices" class="choices" role="list"></div>
+          </article>
+
+          <section class="panel sources-panel">
+            <div class="panel-heading">
+              <h2>Historical Voices and Writings</h2>
+              <p>Open the source cards connected to this moment.</p>
+            </div>
+            <div id="sources" class="sources"></div>
+          </section>
+
+          <section class="panel ending-panel hidden" id="ending-panel">
+            <p class="eyebrow">Final Position</p>
+            <h2 id="ending-title"></h2>
+            <p id="ending-summary" class="scene-text"></p>
+            <div class="ending-grid">
+              <div>
+                <span class="mini-label">Final stance</span>
+                <strong id="ending-stance"></strong>
+              </div>
+              <div>
+                <span class="mini-label">Why you landed there</span>
+                <strong id="ending-rationale"></strong>
+              </div>
+            </div>
+            <label class="reflection-label" for="reflection">
+              Reflection for class discussion
+            </label>
+            <textarea
+              id="reflection"
+              rows="5"
+              placeholder="What mattered most in your decision: safety, liberty, trade, loyalty, family, or something else?"
+            ></textarea>
+            <div class="ending-actions">
+              <button id="restart" class="primary-button" type="button">
+                Restart activity
+              </button>
+            </div>
+            <p class="small-copy">
+              Your teacher will let you know how to submit this reflection.
+            </p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
